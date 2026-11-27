@@ -1,0 +1,25 @@
+Fault-Code Error Analysis
+
+Gaussian Naive Bayes (GNB) and Logistic Regression (LR) were evaluated on the same test records for each target. The inverter evaluation excluded labels 1.1 and 1.4. Recall is the percentage of records with a given actual code that the model assigned that same code.
+
+Target    Code    Test support    GNB recall    LR recall
+Inverter  1.0          190,034        78.97%       96.32%
+Inverter  1.2           41,617        58.90%       73.17%
+Inverter  1.3           13,821        96.97%       61.08%
+PV        2.0          195,136        89.23%       97.39%
+PV        2.1           34,491        98.29%       97.93%
+PV        2.2            6,650        78.77%       91.47%
+PV        2.3           42,387        80.46%       74.85%
+Shading   3.0          213,261        76.75%       95.22%
+Shading   3.1           16,619        99.99%       93.29%
+Shading   3.2           48,784        97.93%       80.27%
+
+Inverter. LR improved recall on 1.2 by 14.27 percentage points. GNB detected 96.97% of 1.3 cases, while LR detected 61.08%. LR predicted the normal code 1.0 for 4,955 actual 1.3 cases. GNB raised more 1.3 alerts on normal data, assigning 1.3 to 32,533 actual 1.0 rows compared with 2,120 for LR.
+
+PV. LR improved recall on 2.2 from 78.77% to 91.47%. Code 2.3 was LR's lowest-recall PV class. LR predicted 2.0 for 10,011 actual 2.3 rows, compared with 7,003 for GNB.
+
+Shading. GNB had higher recall on both fault codes. For code 3.2, GNB predicted normal on 1,008 rows and LR predicted normal on 9,624 rows. On actual normal rows, GNB predicted a shading fault 49,581 times, compared with 10,189 for LR. Model selection for shading depends on the relative cost of missed faults and false alerts.
+
+LR achieved higher overall macro-F1 for all three targets. The per-code results show where that improvement comes with lower recall for specific faults, especially inverter 1.3 and shading 3.2. These results are preliminary because fault-event separation could not be verified in the CSV row-order split.
+
+Source: comparison.json. Confusion-matrix rows are actual codes and columns are predicted codes, in the listed class order.

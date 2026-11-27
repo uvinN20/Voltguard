@@ -1,0 +1,8 @@
+scaling_output/
+baseline_output/
+model_comparison/
+.comparison_deps/
+.venv/
+*.npz
+*.pkl
+*.csv
