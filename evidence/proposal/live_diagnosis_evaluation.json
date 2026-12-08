@@ -1,0 +1,119 @@
+{
+  "scope": "Historical chronology, not a new blind or external test.",
+  "condition_classes_in_confusion_order": [
+    "Normal",
+    "Uniform shading",
+    "Constant partial",
+    "Intermittent partial"
+  ],
+  "march_validation": {
+    "condition": {
+      "minutes": 19147,
+      "accuracy": 0.7582911161017392,
+      "macro_f1_present_classes": 0.4455412599337787,
+      "balanced_accuracy_present_classes": 0.3976669662544925,
+      "recall": {
+        "Normal": 0.9100916176671681,
+        "Uniform shading": null,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.27320054323223175
+      },
+      "class_counts": {
+        "Normal": 14626,
+        "Uniform shading": 0,
+        "Constant partial": 103,
+        "Intermittent partial": 4418
+      },
+      "confusion_counts": [
+        [
+          13311,
+          87,
+          1135,
+          93
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          102
+        ],
+        [
+          960,
+          12,
+          2239,
+          1207
+        ]
+      ]
+    },
+    "healthy_matched_daylight_minutes": 13318,
+    "weather_power": {
+      "mae_w": 30.356711529861677,
+      "rmse_w": 43.94300118454944
+    },
+    "weather_peer_power": {
+      "mae_w": 9.792168618516444,
+      "rmse_w": 19.319243760104563
+    }
+  },
+  "april_may_test": {
+    "condition": {
+      "minutes": 37057,
+      "accuracy": 0.9257899991904364,
+      "macro_f1_present_classes": 0.43534559513314325,
+      "balanced_accuracy_present_classes": 0.5971696711908618,
+      "recall": {
+        "Normal": 0.9404864012395208,
+        "Uniform shading": null,
+        "Constant partial": 0.22464898595943839,
+        "Intermittent partial": 0.6263736263736264
+      },
+      "class_counts": {
+        "Normal": 36143,
+        "Uniform shading": 0,
+        "Constant partial": 641,
+        "Intermittent partial": 273
+      },
+      "confusion_counts": [
+        [
+          33992,
+          164,
+          1123,
+          864
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          144,
+          495
+        ],
+        [
+          63,
+          0,
+          39,
+          171
+        ]
+      ]
+    },
+    "healthy_matched_daylight_minutes": 32474,
+    "weather_power": {
+      "mae_w": 68.6384423170515,
+      "rmse_w": 105.27745725599641
+    },
+    "weather_peer_power": {
+      "mae_w": 15.103840045733437,
+      "rmse_w": 33.97914623001402
+    }
+  }
+}

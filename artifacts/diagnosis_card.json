@@ -1,0 +1,57 @@
+{
+  "model_sha256": "e3818b396e6c1c64f0d138fb98d7b4da01060597bd16ce4a2ef600cd4cf26d29",
+  "sklearn_version": "1.8.0",
+  "fit_period": "before March 2022",
+  "condition_classes": [
+    "Normal",
+    "Uniform shading",
+    "Constant partial",
+    "Intermittent partial"
+  ],
+  "condition_input_columns": [
+    "Ia",
+    "Ig",
+    "Pg",
+    "Va",
+    "Vg",
+    "Fg",
+    "dc_w",
+    "eff_proxy",
+    "dc_ac_w",
+    "ac_apparent_ratio",
+    "d_Ia",
+    "d_Ig",
+    "d_Pg",
+    "d_Va",
+    "d_Vg",
+    "d_Fg",
+    "avg3_Pg",
+    "std3_Pg",
+    "avg3_Ia",
+    "std3_Ia",
+    "avg3_Va",
+    "std3_Va"
+  ],
+  "condition_training_counts": {
+    "Constant partial": 848,
+    "Intermittent partial": 1061,
+    "Normal": 6000,
+    "Uniform shading": 537
+  },
+  "healthy_reference_matched_training_minutes": 42711,
+  "power_input_columns": {
+    "weather": [
+      "GTI",
+      "DTI",
+      "TA"
+    ],
+    "weather_peer": [
+      "GTI",
+      "DTI",
+      "TA",
+      "peer_pg"
+    ]
+  },
+  "power_minimum_gti_w_m2": 50.0,
+  "scope": "Academic shading estimates at one rooftop; not hardware-fault classification."
+}

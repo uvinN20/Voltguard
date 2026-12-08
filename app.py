@@ -3,7 +3,9 @@ from pathlib import Path
 import json
 import pandas as pd
 import streamlit as st
-from voltguard.detector import ROOT, MAX_ROWS, load_bundle, score_readings
+from voltguard.detector import ROOT, MAX_ROWS, SIGNALS, load_bundle, score_readings
+from voltguard.diagnosis import (MAX_ELECTRICAL_ROWS, MAX_WEATHER_ROWS, WEATHER,
+                                 diagnose, load_diagnosis, read_stream, summarize_upload)
 
 st.set_page_config(page_title="Voltguard · Rooftop PV Monitor", page_icon="☀️", layout="wide")
 st.title("Voltguard")
@@ -19,7 +21,8 @@ except (OSError,ValueError,RuntimeError) as exc:
     st.error(f"Voltguard could not load the bundled model. {exc}")
     st.stop()
 
-monitor,evidence,research=st.tabs(["Analyze telemetry","Evaluation","Research replays"])
+monitor,diagnostic,evidence,research=st.tabs(
+    ["Analyze telemetry","Shading type & power","Evaluation","Research replays"])
 with monitor:
     st.subheader("Analyze an inverter trace")
     st.caption("Choose a real archived sample or upload a CSV. Predictions run on this machine.")
@@ -69,6 +72,59 @@ with monitor:
                 st.dataframe(starts,hide_index=True)
             st.download_button("Download scored CSV",local.to_csv(index=False).encode("utf-8"),
                                file_name="voltguard_scored_readings.csv",mime="text/csv")
+@st.cache_resource
+def diagnosis_bundle():
+    return load_diagnosis()
+
+
+with diagnostic:
+    st.subheader("Analyze shading conditions and power")
+    st.caption("Scores your uploaded telemetry locally. This experimental classifier is separate from the binary alarm.")
+    st.caption("Subtype accuracy is not the binary alarm accuracy. No labeled Uniform shading was present in the later historical test.")
+    diag_mode = st.radio("Diagnosis data source", ["Upload diagnosis CSVs", "Try synthetic example"], horizontal=True)
+    diag_e = diag_w = diag_r = None
+    if diag_mode == "Try synthetic example":
+        st.caption("Synthetic readings for trying the workflow, not evidence of model accuracy.")
+        sample = ROOT / "data/sample/diagnosis"
+        diag_e, diag_w, diag_r = (sample / f"synthetic_{name}.csv" for name in ("electrical", "weather", "reference"))
+    else:
+        a, b, c = st.columns(3)
+        with a:
+            diag_e = st.file_uploader("Diagnosis electrical CSV", type=["csv"], max_upload_size=24)
+            st.caption("Required: time, Ia, Ig, Pg, Va, Vg, Fg. Up to 50,000 rows.")
+        with b:
+            diag_w = st.file_uploader("Weather CSV", type=["csv"], max_upload_size=24)
+            st.caption("For expected power: time, GTI, DTI, TA. Up to 250,000 rows.")
+        with c:
+            diag_r = st.file_uploader("Reference inverter CSV", type=["csv"], max_upload_size=24)
+            st.caption("Optional: time, Pg. Reference input improved the historical power baseline.")
+        st.caption("Give every timestamp a UTC offset or Z. Upload matching time ranges; Fault labels are not needed.")
+    if diag_e is not None:
+        try:
+            models, _ = diagnosis_bundle()
+            electrical = read_stream(diag_e, SIGNALS, MAX_ELECTRICAL_ROWS)
+            weather = read_stream(diag_w, WEATHER, MAX_WEATHER_ROWS) if diag_w is not None else None
+            peer = read_stream(diag_r, ["Pg"], MAX_ELECTRICAL_ROWS) if diag_r is not None else None
+            diagnosis_result = diagnose(electrical, models, weather, peer)
+            totals = summarize_upload(diagnosis_result)
+            loss = totals["estimated_deficit_kwh"]
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Predicted condition minutes", totals["condition_minutes"])
+            m2.metric("Minutes with power estimate", totals["power_minutes"])
+            m3.metric("Estimated positive deficit", f"{loss:.3f} kWh" if loss is not None else "Unavailable")
+            if loss is None:
+                st.info("No matching daylight weather with enough readings. Shading type can still be predicted from electrical data.")
+            else:
+                curve = diagnosis_result.set_index("minute_end")[["actual_ac_w", "expected_ac_w"]]
+                st.line_chart(curve.rename(columns={"actual_ac_w": "Measured AC (W)", "expected_ac_w": "Expected healthy AC (W)"}))
+            st.dataframe(diagnosis_result, hide_index=True)
+            st.caption("Only observed minutes are counted. A positive deficit indicates estimated underperformance, not proof that shading caused it. Uniform shading has limited historical evidence; no hardware faults are diagnosed.")
+            st.download_button("Download diagnosis CSV", diagnosis_result.to_csv(index=False).encode("utf-8"),
+                               file_name="voltguard_diagnosis.csv", mime="text/csv")
+        except (ValueError, RuntimeError, OSError, KeyError) as exc:
+            st.error(f"Could not analyze diagnosis CSVs: {exc}")
+
+
 with evidence:
     st.subheader("What was verified")
     records=json.loads((ROOT/"evidence/fixed_split_evaluation.json").read_text(encoding="utf-8"))
