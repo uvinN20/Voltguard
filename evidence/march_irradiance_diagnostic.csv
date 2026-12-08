@@ -1,0 +1,4 @@
+gti_drop,normal_rows,false_episode_starts,starts_per_10000_normal_rows
+Drop >= 100 W/m2,9415,35,37.174721189591075
+No drop >= 100 W/m2,150179,270,17.978545602247983
+Weather unavailable,809,1,12.360939431396787
