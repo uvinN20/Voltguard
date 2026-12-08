@@ -37,6 +37,14 @@ For batch scoring:
 python -m voltguard.score data/sample/shading_event.csv scored.csv
 ```
 
+## Shading type and power from uploads
+
+Use **Shading type & power** in the local dashboard to score an electrical CSV
+for the four documented conditions. Add a matching weather CSV for expected
+healthy AC power and estimated positive energy deficit, and optionally add the
+reference inverter. This is separate from the binary alarm and the archived
+replays. See the [live diagnosis guide](docs/LIVE_DIAGNOSIS.md).
+
 ## Verified result
 
 | Metric | Result |

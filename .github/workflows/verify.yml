@@ -17,4 +17,5 @@ jobs:
       - run: python -m pytest -q
       - run: python -m voltguard.score data/sample/shading_event.csv scored.csv
 
+      - run: python -m voltguard.diagnose_csv data/sample/diagnosis/synthetic_electrical.csv diagnosis.csv --weather data/sample/diagnosis/synthetic_weather.csv --reference data/sample/diagnosis/synthetic_reference.csv
       - run: node tests/test_offline_demo.cjs

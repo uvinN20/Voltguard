@@ -91,7 +91,7 @@ def test_dashboard_csv_upload_handler_and_error_message(monkeypatch):
             return len(self.getvalue())
 
     uploaded=(ROOT/"data/sample/shading_event.csv").read_bytes()
-    monkeypatch.setattr(st,"file_uploader",lambda *a,**k: Upload(uploaded))
+    monkeypatch.setattr(st,"file_uploader",lambda label, *a, **k: Upload(uploaded) if label == "Upload inverter CSV" else None)
     view=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
     view.radio[0].set_value("Upload CSV").run()
     assert not view.exception
