@@ -4,6 +4,7 @@ import json
 import pandas as pd
 import streamlit as st
 from voltguard.detector import ROOT, MAX_ROWS, SIGNALS, load_bundle, score_readings
+from voltguard.blind_panel import render_blind_panel
 from voltguard.diagnosis import (MAX_ELECTRICAL_ROWS, MAX_WEATHER_ROWS, WEATHER,
                                  diagnose, load_diagnosis, read_stream, summarize_upload)
 
@@ -21,8 +22,8 @@ except (OSError,ValueError,RuntimeError) as exc:
     st.error(f"Voltguard could not load the bundled model. {exc}")
     st.stop()
 
-monitor,diagnostic,evidence,research=st.tabs(
-    ["Analyze telemetry","Shading type & power","Evaluation","Research replays"])
+monitor,diagnostic,evidence,research,blind=st.tabs(
+    ["Analyze telemetry","Shading type & power","Evaluation","Research replays","Blind test"])
 with monitor:
     st.subheader("Analyze an inverter trace")
     st.caption("Choose a real archived sample or upload a CSV. Predictions run on this machine.")
@@ -198,3 +199,7 @@ with research:
     st.caption("Four-condition research classifier. Whole-day comparison used to rank models, not an independent test of the winner.")
     st.download_button("Download this retrospective trace", selected.drop(columns="local_day").to_csv(index=False).encode(),
                        file_name="voltguard_retrospective_minutes.csv",mime="text/csv")
+
+
+with blind:
+    render_blind_panel()

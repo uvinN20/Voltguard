@@ -47,6 +47,18 @@ Data from a different site needs demonstrably independent collection and
 matching labels/telemetry. The provenance entry is an attestation, not a
 claim that the tool can verify where events originated.
 
+## Run it from the Windows dashboard
+
+Start Voltguard with `Run_Voltguard.bat` and open **Blind test**.
+Upload the four CSVs and the completed provenance JSON. Select **Check data
+coverage** first. It lists eligible labelled minutes, dates, and paired
+context for each condition, without running the model. If a condition is
+marked **No**, add genuinely new measurements or verified labels instead of
+dropping that condition. Once all coverage checks pass, select **Run frozen
+blind test**. Download and save the first report and predictions. The
+dashboard uses the same fixed evaluator as the CLI and writes no telemetry
+to the project folder. It is designed to run locally on your computer.
+
 ## Fixed scoring rule
 
 The evaluator matches same-minute streams and counts only eligible electrical
@@ -95,3 +107,15 @@ intervals after seeing results.
 These checked sources do not provide a compatible independent test. The next
 blocked input is separately collected and verified field telemetry, not a new
 model setting.
+
+### Team-shared file audit
+
+The selected shared inverter CSV matched [official v2](https://zenodo.org/records/7291380)
+byte for byte. All 1,990,478 timestamps and labels occur unchanged in the
+already inspected v3 archive. The shared merged CSV contains 1,938,517
+timestamped records, all within the known v3 measurement times, and no fault
+label column. Neither file is a new labelled blind set. The separate notebook
+folder listed notebooks rather than a new labelled dataset. The latest
+split-folder contents could not be verified because Drive did not display
+its listing. See [the two-file audit](../evidence/proposal/team_data_audit.json).
+No shared raw readings or private Drive identifiers were committed.

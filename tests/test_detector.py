@@ -97,7 +97,7 @@ def test_dashboard_csv_upload_handler_and_error_message(monkeypatch):
     assert not view.exception
     assert next(m for m in view.metric if m.label=="Alert episodes").value=="2"
 
-    monkeypatch.setattr(st,"file_uploader",lambda *a,**k: Upload(b"time,Pg\n2022-03-01T08:00:00Z,12\n"))
+    monkeypatch.setattr(st,"file_uploader",lambda label,*a,**k: Upload(b"time,Pg\n2022-03-01T08:00:00Z,12\n") if label == "Upload inverter CSV" else None)
     view.run()
     assert not view.exception
     assert any("Missing CSV columns" in e.value for e in view.error)

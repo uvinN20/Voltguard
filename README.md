@@ -112,7 +112,8 @@ conditions represented. The live alarms and diagnosis bundle remain unchanged.
 
 ## Independent subtype test
 
-The candidate and scoring protocol are frozen: see
+Open the dashboard's **Blind test** tab to check data coverage and run the frozen scorer.
+The candidate and scoring protocol are fixed: see
 [the independent test guide and blank field-data templates](docs/INDEPENDENT_TEST.md).
 A compatible unused field dataset with independently verified labels is
 still needed. No independent score has been claimed.
