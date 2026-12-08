@@ -1,0 +1,36 @@
+{
+  "scope": "Two user-shared Voltguard CSVs; no private Drive identifiers or measurements included.",
+  "team_inverter_1_source": {
+    "matches_official_md5": "b97d75f39d9545578f5ee85733a514be",
+    "official_record_id": "7291380",
+    "rows": 1990478,
+    "known_v3_rows": 1990478,
+    "additional_timestamps_against_v3": 0,
+    "fault_rows_on_additional_timestamps": 0,
+    "label_differences_on_shared_timestamps": 0,
+    "first": "2021-10-01 14:10:02+04:00",
+    "last": "2022-10-31 18:10:49+04:00"
+  },
+  "team_merged": {
+    "columns": [
+      "time",
+      "DTI",
+      "GTI",
+      "TA",
+      "TPV",
+      "Ia",
+      "Ig",
+      "Eg",
+      "Fg",
+      "Pg",
+      "Va",
+      "Vg"
+    ],
+    "rows": 1938517,
+    "has_fault_labels": false,
+    "valid_timestamps": 1938517,
+    "first_valid_utc": "2021-10-28T12:37:45+00:00",
+    "last_valid_utc": "2022-10-31T14:10:49+00:00",
+    "timestamp_rows_not_exactly_matched_in_v3": 0
+  }
+}

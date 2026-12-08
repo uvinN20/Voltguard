@@ -106,44 +106,50 @@ def match_complete_bins(out, labels):
     return annotated.loc[annotated.condition.notna() & annotated.bin_end.le(annotated.end)].copy()
 
 
-def report_metrics(rows, tz):
-    labels, pred = rows.condition, rows.predicted_condition
-    matched = rows.copy()
-    day = matched.start.dt.tz_convert(tz).dt.date
-    table = confusion_matrix(labels, pred, labels=CLASSES)
-    counts = table.sum(axis=1)
-    recalls, dates, context, coverage_ok = {}, {}, {}, {}
-    for i, name in enumerate(CLASSES):
-        part = matched.condition.eq(name)
-        n = int(counts[i])
+def report_coverage(rows, tz):
+    """Measure label and context coverage without reading the model or producing scores."""
+    day = rows.start.dt.tz_convert(tz).dt.date
+    counts, dates, context, coverage_ok = {}, {}, {}, {}
+    for name in CLASSES:
+        part = rows.condition.eq(name)
+        n = int(part.sum())
         captures = int(day.loc[part].nunique())
-        fraction = float(matched.loc[part, "weather_reference_matched"].mean()) if n else None
-        recalls[name] = float(table[i, i] / n) if n else None
-        dates[name], context[name] = captures, fraction
+        fraction = float(rows.loc[part, "weather_reference_matched"].mean()) if n else None
+        counts[name], dates[name], context[name] = n, captures, fraction
         coverage_ok[name] = bool(n >= POLICY["min_minutes_per_condition"]
                                 and captures >= POLICY["min_label_dates_per_condition"]
                                 and fraction is not None
                                 and fraction >= POLICY["min_matched_context_fraction_per_condition"])
+    return {
+        "scored_minutes_by_condition": counts, "label_start_dates_by_condition": dates,
+        "weather_reference_coverage_by_condition": context, "protocol_conditions_met": coverage_ok,
+        "all_conditions_have_sufficient_coverage": all(coverage_ok.values()), "policy": POLICY,
+    }
+
+
+def report_metrics(rows, tz):
+    labels, pred = rows.condition, rows.predicted_condition
+    table = confusion_matrix(labels, pred, labels=CLASSES)
+    counts = table.sum(axis=1)
+    recalls = {name: float(table[i, i] / counts[i]) if counts[i] else None for i, name in enumerate(CLASSES)}
     present = [name for name in CLASSES if recalls[name] is not None]
     balanced_all = float(np.mean(list(recalls.values()))) if len(present) == len(CLASSES) else None
-    adequate = all(coverage_ok.values())
-    target_pass = bool(adequate and balanced_all is not None and balanced_all >= POLICY["target_balanced_accuracy"])
+    coverage = report_coverage(rows, tz)
     return {
         "balanced_accuracy_all_four": balanced_all,
         "balanced_accuracy_present_classes": float(np.mean([recalls[n] for n in present])),
         "ordinary_accuracy": float(table.trace() / len(labels)),
         "macro_f1_present_classes": float(f1_score(labels, pred, labels=present, average="macro", zero_division=0)),
-        "recall_by_condition": recalls, "scored_minutes_by_condition": dict(zip(CLASSES, counts.tolist())),
-        "label_start_dates_by_condition": dates, "weather_reference_coverage_by_condition": context,
-        "protocol_conditions_met": coverage_ok, "all_conditions_have_sufficient_coverage": adequate,
-        "passes_75_percent_protocol": target_pass, "confusion_class_order": CLASSES,
-        "confusion_counts": table.tolist(), "policy": POLICY,
+        "recall_by_condition": recalls, **coverage,
+        "passes_75_percent_protocol": bool(coverage["all_conditions_have_sufficient_coverage"]
+                                          and balanced_all is not None
+                                          and balanced_all >= POLICY["target_balanced_accuracy"]),
+        "confusion_class_order": CLASSES, "confusion_counts": table.tolist(),
     }
 
 
-def evaluate(electrical, weather, reference, annotations, manifest, output):
-    if output.exists() and (not output.is_dir() or any(output.iterdir())):
-        raise ValueError("Choose a new output folder so the first result cannot be overwritten.")
+def prepare_inputs(electrical, weather, reference, annotations, manifest):
+    """Pair usable telemetry and labels; this function never loads the classifier."""
     p = read_provenance(manifest)
     if digest(electrical, "md5") in KNOWN_ARCHIVE_MD5:
         raise ValueError("This exact electrical file is a previously inspected official archive.")
@@ -160,28 +166,42 @@ def evaluate(electrical, weather, reference, annotations, manifest, output):
     raw = main[["time", *RAW_SIGNALS]].copy()
     raw[list(RAW_SIGNALS)] = raw[list(RAW_SIGNALS)].apply(pd.to_numeric, errors="raise")
     all_features = richer_features(mins, subminute(raw))
-    eligible = all_features.loc[all_features[S].notna().all(axis=1)]
-    if eligible.empty:
-        raise ValueError("No complete electrical minutes with enough samples were found.")
-    model, card = load_locked_model()
-    probs = model.predict_proba(eligible[CONTEXT_FEATURES])
-    chosen = (probs * np.asarray(card["probability_multipliers"])).argmax(axis=1)
-    predictions = eligible[["bin_start", "bin_end"]].assign(
-        predicted_condition=np.asarray(CLASSES)[chosen],
-        weather_reference_matched=eligible[[*WEATHER, "peer_pg"]].notna().all(axis=1),
-    )
-    matched = match_complete_bins(predictions, labels)
+    eligible = all_features.loc[all_features[S].notna().all(axis=1)].copy()
+    eligible["weather_reference_matched"] = eligible[[*WEATHER, "peer_pg"]].notna().all(axis=1)
+    matched = match_complete_bins(eligible, labels)
+    counts = {
+        "electrical_bins_total": len(all_features), "eligible_electrical_minutes": len(eligible),
+        "eligible_unlabelled_minutes": len(eligible) - len(matched), "scored_labelled_minutes": len(matched),
+    }
+    return p, matched, counts
+
+
+def preflight(electrical, weather, reference, annotations, manifest):
+    """Verify real-data intake and report coverage, without producing model predictions."""
+    p, rows, counts = prepare_inputs(electrical, weather, reference, annotations, manifest)
+    return {"dataset_id": p["dataset_id"], **counts, **report_coverage(rows, p["timezone"])}
+
+
+def evaluate(electrical, weather, reference, annotations, manifest, output, *, require_coverage=False):
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ValueError("Choose a new output folder so the first result cannot be overwritten.")
+    p, matched, counts = prepare_inputs(electrical, weather, reference, annotations, manifest)
     if matched.empty:
         raise ValueError("No eligible minute lies completely inside a labelled interval.")
-
+    coverage = report_coverage(matched, p["timezone"])
+    if require_coverage and not coverage["all_conditions_have_sufficient_coverage"]:
+        raise ValueError("Coverage is below the fixed protocol. Use Check data first to see what is missing.")
+    model, card = load_locked_model()
+    probs = model.predict_proba(matched[CONTEXT_FEATURES])
+    chosen = (probs * np.asarray(card["probability_multipliers"])).argmax(axis=1)
+    matched["predicted_condition"] = np.asarray(CLASSES)[chosen]
     result = report_metrics(matched, p["timezone"])
     inputs = {"electrical": electrical, "weather": weather, "reference": reference,
               "labels": annotations, "provenance": manifest}
     result.update({
         "reported_provenance": p, "candidate_id": card["candidate_id"], "model_sha256": card["model_sha256"],
         "input_sha256": {key: digest(file) for key, file in inputs.items()},
-        "electrical_bins_total": len(all_features), "eligible_electrical_minutes": len(eligible),
-        "eligible_unlabelled_minutes": len(eligible) - len(matched), "scored_labelled_minutes": len(matched),
+        **counts,
         "scope_note": "Field provenance was attested by the data owner; code does not certify it.",
     })
     output.mkdir(parents=True, exist_ok=True)
