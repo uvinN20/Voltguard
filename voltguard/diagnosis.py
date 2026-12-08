@@ -51,11 +51,11 @@ def load_diagnosis(root=ROOT):
     return models, card
 
 
-def read_stream(source: Path | BinaryIO, columns, max_rows):
+def read_stream(source: Path | BinaryIO, columns, max_rows, *, max_bytes=MAX_BYTES):
     """Read only input columns, ignoring labels and other uploaded fields."""
     size = Path(source).stat().st_size if isinstance(source, (str, Path)) else getattr(source, "size", None)
-    if size is not None and size > MAX_BYTES:
-        raise ValueError("CSV exceeds the 24 MiB upload limit.")
+    if size is not None and size > max_bytes:
+        raise ValueError(f"CSV exceeds the {max_bytes // (1024 * 1024)} MiB limit.")
     if hasattr(source, "seek"):
         source.seek(0)
     return pd.read_csv(source, usecols=lambda c: c in ("time", *columns), nrows=max_rows + 1)
@@ -84,15 +84,16 @@ def minute_groups(frame, fields, stream, limit, minimum):
     return means, count
 
 
-def build_live_features(electrical, weather=None, peer=None):
-    minute, n = minute_groups(electrical, S, "Electrical", MAX_ELECTRICAL_ROWS, MIN_ELECTRICAL)
+def build_live_features(electrical, weather=None, peer=None, *,
+                        electrical_limit=MAX_ELECTRICAL_ROWS, weather_limit=MAX_WEATHER_ROWS):
+    minute, n = minute_groups(electrical, S, "Electrical", electrical_limit, MIN_ELECTRICAL)
     minute["n"] = n
     if weather is not None:
-        weather_bins, _ = minute_groups(weather, WEATHER, "Weather", MAX_WEATHER_ROWS, MIN_WEATHER)
+        weather_bins, _ = minute_groups(weather, WEATHER, "Weather", weather_limit, MIN_WEATHER)
         minute = minute.join(weather_bins)
     if peer is not None:
         peer_bins, peer_n = minute_groups(peer, ("Pg",), "Reference inverter",
-                                          MAX_ELECTRICAL_ROWS, MIN_ELECTRICAL)
+                                          electrical_limit, MIN_ELECTRICAL)
         minute = minute.join(peer_bins.Pg.rename("peer_pg")).join(peer_n.rename("peer_n"))
     # Same feature generator as the historical research; unused optional
     # fields stay missing rather than borrowing readings across timestamps.
