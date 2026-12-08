@@ -78,3 +78,11 @@ python -m pytest -q
 ```
 
 The MIT code license is in LICENSE. See [sample data attribution](data/ATTRIBUTION.md).
+
+## EC5203 research evidence
+
+The dashboard's **Research replays** tab shows archived four-condition and
+healthy-power results; uploaded CSVs still use the frozen binary alarm. See
+[the research appendix](research/README.md) for the six supervised models,
+day-held-out evaluation, feature ablation, supplementary Isolation Forest,
+peer-assisted regression and energy-deficit estimate.

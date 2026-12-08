@@ -19,7 +19,7 @@ except (OSError,ValueError,RuntimeError) as exc:
     st.error(f"Voltguard could not load the bundled model. {exc}")
     st.stop()
 
-monitor,evidence=st.tabs(["Analyze telemetry","Evaluation"])
+monitor,evidence,research=st.tabs(["Analyze telemetry","Evaluation","Research replays"])
 with monitor:
     st.subheader("Analyze an inverter trace")
     st.caption("Choose a real archived sample or upload a CSV. Predictions run on this machine.")
@@ -85,3 +85,24 @@ with evidence:
     st.info("One inverter, Normal vs Shading. The model does not identify inverter hardware, PV-module, grid, or sensor faults, and is not a certified protection system.")
     st.download_button("Download fixed-split metrics", (ROOT/"evidence/fixed_split_evaluation.csv").read_bytes(),
                       file_name="voltguard_evaluation.csv", mime="text/csv")
+
+
+with research:
+    st.subheader("Archived research replays")
+    st.caption("Selected held-out examples. The live CSV detector still issues binary shading alerts only.")
+    a=pd.read_csv(ROOT/"data/sample/expected_power_replay.csv",parse_dates=["bin_end"])
+    a=a.rename(columns={"Pg":"Measured AC power","expected_weather_pg_w":"Expected: weather",
+                        "expected_weather_plus_peer_pg_w":"Expected: weather + reference"})
+    st.markdown("**Measured and expected AC power (W)**")
+    st.line_chart(a.set_index("bin_end")[["Measured AC power","Expected: weather","Expected: weather + reference"]])
+    st.caption("May 19, 2022. The expected-power models were trained only on labeled healthy minutes before March.")
+    d=pd.read_csv(ROOT/"data/sample/subtype_replay.csv")
+    d["local_day"]=d.bin_end.str[:10]
+    day=st.selectbox("Retrospective held-out date",sorted(d.local_day.unique()))
+    selected=d[d.local_day.eq(day)]
+    st.markdown("**Documented and predicted minute conditions**")
+    groups=pd.crosstab(selected.y,selected.predicted).rename_axis(index="Documented",columns="Predicted")
+    st.dataframe(groups)
+    st.caption("Four-condition research classifier. The dates were held out by whole day; these are not forecasts on a new installation.")
+    st.download_button("Download this retrospective trace", selected.drop(columns="local_day").to_csv(index=False).encode(),
+                       file_name="voltguard_retrospective_minutes.csv",mime="text/csv")

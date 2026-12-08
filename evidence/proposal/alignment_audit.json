@@ -1,0 +1,10 @@
+{
+  "observed_inverter_minute_bins": 106574,
+  "eligible_labeled_bins": 106330,
+  "excluded_uncertain_or_mixed_bins": 6,
+  "undersampled_bins": 238,
+  "eligible_with_weather": 101130,
+  "eligible_with_reference": 106330,
+  "electrical_features": 22,
+  "combined_features": 31
+}

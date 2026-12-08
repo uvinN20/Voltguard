@@ -1,0 +1,3 @@
+model,valid_labeled_shading_minutes,expected_total_kwh,measured_total_kwh,estimated_positive_deficit_kwh
+weather,910,18.796178307901098,15.439963525132276,3.399317973762011
+weather_plus_peer,910,18.262065158014266,15.439963525132276,2.8235878763349844

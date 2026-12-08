@@ -1,0 +1,17 @@
+y,predicted,minutes,fold
+Normal,Intermittent partial,3115,0
+Intermittent partial,Constant partial,367,0
+Intermittent partial,Normal,343,0
+Constant partial,Intermittent partial,312,0
+Constant partial,Normal,195,0
+Normal,Constant partial,139,0
+Normal,Uniform shading,128,0
+Intermittent partial,Uniform shading,7,0
+Normal,Intermittent partial,1399,1
+Normal,Constant partial,1170,1
+Intermittent partial,Normal,602,1
+Constant partial,Intermittent partial,407,1
+Intermittent partial,Constant partial,332,1
+Uniform shading,Intermittent partial,140,1
+Constant partial,Normal,44,1
+Uniform shading,Normal,32,1
