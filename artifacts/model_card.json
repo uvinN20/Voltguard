@@ -1,0 +1,24 @@
+{
+  "sklearn_version": "1.8.0",
+  "python_version": "3.12.16",
+  "source_md5": "3648438f944539a68ab872fcaa81d76a",
+  "model_sha256": "9edc5dfbe8e91f15d5f23d91b919e5264d87d73221357b1283e517abf1eec7e8",
+  "features": [
+    "Ia",
+    "Ig",
+    "Pg",
+    "Va",
+    "Vg",
+    "Fg",
+    "delta_Ia",
+    "delta_Ig",
+    "delta_Pg",
+    "delta_Va"
+  ],
+  "policy": {
+    "cutoff": 0.8005749796586401,
+    "consecutive": 3,
+    "gap_seconds": 60
+  },
+  "scope": "Normal versus labeled shading on a single rooftop PV inverter"
+}

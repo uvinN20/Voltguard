@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/dt*.csv
+data/*.part
+*_outputs/
+scored*.csv
+# Do not commit full raw datasets, exports or runtime secrets.
+/data/raw/
+/data/*.csv
+/data/*.csv.gz
+/data/*.parquet
+/data/*.zip
+.env
+.env.*
+secrets.toml
