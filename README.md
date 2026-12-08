@@ -87,6 +87,14 @@ healthy-power results; uploaded CSVs still use the frozen binary alarm. See
 day-held-out evaluation, feature ablation, supplementary Isolation Forest,
 peer-assisted regression and energy-deficit estimate.
 
+## Binary model benchmark
+
+Six candidates were trained and one was selected using March validation only.
+Extra Trees exceeded the 75–80% target for historical test balanced accuracy
+at 91.40%; the shipped Random Forest still has fewer false alarms on that
+period. See [the benchmark and full comparison](docs/BINARY_BENCHMARK.md).
+The dashboard's **Evaluation** tab includes the benchmark results.
+
 ## Data leakage audit
 
 The released binary detector was independently reproduced from the same
