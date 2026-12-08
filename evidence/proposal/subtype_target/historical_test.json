@@ -1,0 +1,44 @@
+{
+  "minutes": 37057,
+  "accuracy": 0.9490514612623796,
+  "macro_f1_present_classes": 0.5575924303738286,
+  "balanced_accuracy_present_classes": 0.7353848505108777,
+  "recall": {
+    "Normal": 0.9534072987853803,
+    "Uniform shading": null,
+    "Constant partial": 1.0,
+    "Intermittent partial": 0.25274725274725274
+  },
+  "class_counts": {
+    "Normal": 36143,
+    "Uniform shading": 0,
+    "Constant partial": 641,
+    "Intermittent partial": 273
+  },
+  "confusion_counts": [
+    [
+      34459,
+      0,
+      730,
+      954
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      641,
+      0
+    ],
+    [
+      46,
+      0,
+      158,
+      69
+    ]
+  ]
+}

@@ -103,6 +103,13 @@ at 91.40%; the shipped Random Forest still has fewer false alarms on that
 period. See [the benchmark and full comparison](docs/BINARY_BENCHMARK.md).
 The dashboard's **Evaluation** tab includes the benchmark results.
 
+## Subtype accuracy target
+
+The [subtype improvement study](docs/SUBTYPE_TARGET.md) reached 80.17%
+balanced accuracy in nested whole-day historical evaluation across all four
+conditions. Its separate April–May forward check scored 73.54% on the three
+conditions represented. The live alarms and diagnosis bundle remain unchanged.
+
 ## Data leakage audit
 
 The released binary detector was independently reproduced from the same
