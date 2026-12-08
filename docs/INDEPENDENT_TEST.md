@@ -119,3 +119,10 @@ folder listed notebooks rather than a new labelled dataset. The latest
 split-folder contents could not be verified because Drive did not display
 its listing. See [the two-file audit](../evidence/proposal/team_data_audit.json).
 No shared raw readings or private Drive identifiers were committed.
+
+### Manually labelled legacy splits
+
+The earlier deduplicated team CSVs can now be relinked to measured timestamps
+and archive labels using [the manual label alignment tool](TEAM_LABEL_ALIGNMENT.md).
+These are historical Normal-only archive splits, not a valid substitute for
+an independent four-condition evaluation.
