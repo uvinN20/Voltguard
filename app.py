@@ -87,6 +87,27 @@ with evidence:
                       file_name="voltguard_evaluation.csv", mime="text/csv")
 
 
+    with st.expander("Six-model binary benchmark"):
+        benchmark_path = ROOT / "evidence/binary_model_benchmark.csv"
+        benchmark = pd.read_csv(benchmark_path)
+        winner = benchmark.loc[benchmark.selected_on_march_validation].iloc[0]
+        st.write(f"March selected {winner.model}. Historical test balanced accuracy: "
+                 f"{winner.test_balanced_accuracy:.2%} (target: 75–80%).")
+        st.caption("Balanced accuracy gives Normal and Shading equal weight. The live CSV demo still uses Random Forest.")
+        columns = {
+            "model": "Model",
+            "test_balanced_accuracy": "Test balanced accuracy",
+            "test_accuracy": "Test accuracy",
+            "test_shading_recall": "Test shading recall",
+        }
+        shown = benchmark[list(columns)].rename(columns=columns)
+        for column in list(columns.values())[1:]:
+            shown[column] = shown[column].map(lambda x: f"{x:.2%}")
+        st.dataframe(shown, hide_index=True)
+        st.download_button("Download benchmark metrics", benchmark_path.read_bytes(),
+                           file_name="voltguard_binary_benchmark.csv", mime="text/csv")
+
+
 with research:
     st.subheader("Archived research replays")
     st.caption("Selected held-out examples. The live CSV detector still issues binary shading alerts only.")
