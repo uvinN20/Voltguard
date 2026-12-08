@@ -1,0 +1,128 @@
+{
+  "protocol": "historical chronological recheck, not fresh external validation",
+  "inputs": "22 electrical features from completed minute bins",
+  "excluded_training_condition": "Uniform shading; absent in March and April-May",
+  "selection": "highest March macro F1 of six candidates; ties by model name",
+  "selected_model": "KNN",
+  "cohorts": {
+    "train_sample": {
+      "first_day": "2021-10-01",
+      "last_day": "2022-02-25",
+      "class_counts": {
+        "Constant partial": 848,
+        "Intermittent partial": 1061,
+        "Normal": 6000
+      }
+    },
+    "validation": {
+      "first_day": "2022-03-01",
+      "last_day": "2022-03-31",
+      "class_counts": {
+        "Constant partial": 103,
+        "Intermittent partial": 4418,
+        "Normal": 14626
+      }
+    },
+    "test": {
+      "first_day": "2022-04-01",
+      "last_day": "2022-05-31",
+      "class_counts": {
+        "Constant partial": 641,
+        "Intermittent partial": 273,
+        "Normal": 36143
+      }
+    }
+  },
+  "march_validation": {
+    "Always Normal": {
+      "accuracy": 0.7638794589230689,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.28871189016867516,
+      "recall_by_class": {
+        "Normal": 1.0,
+        "Constant partial": 0.0,
+        "Intermittent partial": 0.0
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": 0.6131508852561759,
+      "balanced_accuracy": 0.34486266717847713,
+      "macro_f1": 0.3966090256354344,
+      "recall_by_class": {
+        "Normal": 0.7023109530972241,
+        "Constant partial": 0.0,
+        "Intermittent partial": 0.3322770484382073
+      }
+    },
+    "Decision Tree": {
+      "accuracy": 0.6929545098448843,
+      "balanced_accuracy": 0.38195210015935577,
+      "macro_f1": 0.4306046977425632,
+      "recall_by_class": {
+        "Normal": 0.8079447559141255,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.3282028066998642
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.7634094113960411,
+      "balanced_accuracy": 0.3983733365308077,
+      "macro_f1": 0.44428488205653865,
+      "recall_by_class": {
+        "Normal": 0.9187747846301108,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.2666364870982345
+      }
+    },
+    "RBF SVM": {
+      "accuracy": 0.6952002924740168,
+      "balanced_accuracy": 0.37034671900157917,
+      "macro_f1": 0.4219090063642315,
+      "recall_by_class": {
+        "Normal": 0.8272254888554629,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.2741059302851969
+      }
+    },
+    "KNN": {
+      "accuracy": 0.8051391862955032,
+      "balanced_accuracy": 0.4250609291564034,
+      "macro_f1": 0.45815164257878194,
+      "recall_by_class": {
+        "Normal": 0.9623957336250513,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.3030783159800815
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.739593670026636,
+      "balanced_accuracy": 0.3999870128398939,
+      "macro_f1": 0.45052840454515897,
+      "recall_by_class": {
+        "Normal": 0.8720087515383563,
+        "Constant partial": 0.009708737864077669,
+        "Intermittent partial": 0.3182435491172476
+      }
+    }
+  },
+  "april_may_selected_test": {
+    "accuracy": 0.9446798175783253,
+    "balanced_accuracy": 0.595311367576356,
+    "macro_f1": 0.4447766679216966,
+    "recall_by_class": {
+      "Normal": 0.9606839498658108,
+      "Constant partial": 0.1622464898595944,
+      "Intermittent partial": 0.663003663003663
+    }
+  },
+  "april_may_always_normal": {
+    "accuracy": 0.975335294276385,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.3291712204007286,
+    "recall_by_class": {
+      "Normal": 1.0,
+      "Constant partial": 0.0,
+      "Intermittent partial": 0.0
+    }
+  }
+}

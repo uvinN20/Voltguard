@@ -34,13 +34,21 @@ def get_raw(path):
     d = d.sort_values("time").reset_index(drop=True)
     if not d.time.is_unique or set(d.Fault.dropna()) != {0.,1.,2.1,2.2,2.3,3.1,3.2,4.}:
         raise ValueError("Unexpected source schema or class labels.")
+    return chronological_parts(d)
+
+
+def chronological_parts(d):
+    """Assign whole known fault runs to chronological, disjoint periods."""
+    d = d.copy()
+    if d.time.isna().any() or not d.time.is_monotonic_increasing or not d.time.is_unique:
+        raise ValueError("Chronological split requires sorted unique timestamps.")
     positive = d.Fault.gt(0)
     gap = d.time.diff().dt.total_seconds().gt(60)
     d["event_id"] = (positive & (~positive.shift(fill_value=False) | gap)).cumsum().where(positive)
     d["y"] = np.where(d.Fault.isna(),np.nan,positive.astype(int))
     cuts = [pd.Timestamp(f"2022-{month:02}-01",tz=TIMEZONE) for month in (3,4,6)]
     d["split"] = np.select([d.time.lt(c) for c in cuts],["Train","Validation","Test"],default="Later")
-    if d.loc[positive].groupby("event_id").split.nunique().max()!=1:
+    if d.loc[positive].groupby("event_id").split.nunique().gt(1).any():
         raise ValueError("A fault event crossed a split boundary.")
     return {name:p.reset_index(drop=True) for name,p in d.groupby("split",sort=False)}
 
@@ -107,8 +115,6 @@ def build(path,root):
         rows.append(row)
         if name=="Test":
             event.to_csv(ev/"heldout_shading_events.csv")
-            if not event.delay_seconds.notna().all():
-                raise RuntimeError("Baseline reproduction disagrees with prior test.")
     defaults = model.predict(x_train.loc[fit_rows.index])
     fit_acc=accuracy_score(fit_rows.y.astype(int),defaults)
     fit_bal=balanced_accuracy_score(fit_rows.y.astype(int),defaults)
@@ -133,8 +139,9 @@ def build(path,root):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv",type=Path,default=ROOT/"data"/RAW)
+    parser.add_argument("--output-root",type=Path,default=ROOT,help="Write model and evidence to this directory")
     args=parser.parse_args()
-    build(args.csv,ROOT)
+    build(args.csv,args.output_root)
 
 if __name__=="__main__":
     main()

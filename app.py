@@ -80,7 +80,7 @@ with evidence:
     cols[1].metric("Test shading recall",f'{test["fault_recall"]:.2%}')
     cols[2].metric("Test shading episodes hit",f'{test["events_hit"]}/{test["events_total"]}')
     cols[3].metric("Test normal rows flagged",f'{test["normal_row_false_alarm_rate"]:.2%}')
-    st.write("April–May 2022 test. The June-onward check has no labeled faults; it checks false alarms only.")
+    st.write(f"April–May 2022 historical test accuracy: {test['accuracy']:.2%}. This is not a fresh blind test. The June-onward check has no labeled faults; it checks false alarms only.")
     st.write(f'Later labeled-normal check: {later["normal_row_false_alarm_rate"]:.2%} of normal rows flagged.')
     st.info("One inverter, Normal vs Shading. The model does not identify inverter hardware, PV-module, grid, or sensor faults, and is not a certified protection system.")
     st.download_button("Download fixed-split metrics", (ROOT/"evidence/fixed_split_evaluation.csv").read_bytes(),
@@ -103,6 +103,6 @@ with research:
     st.markdown("**Documented and predicted minute conditions**")
     groups=pd.crosstab(selected.y,selected.predicted).rename_axis(index="Documented",columns="Predicted")
     st.dataframe(groups)
-    st.caption("Four-condition research classifier. The dates were held out by whole day; these are not forecasts on a new installation.")
+    st.caption("Four-condition research classifier. Whole-day comparison used to rank models, not an independent test of the winner.")
     st.download_button("Download this retrospective trace", selected.drop(columns="local_day").to_csv(index=False).encode(),
                        file_name="voltguard_retrospective_minutes.csv",mime="text/csv")
