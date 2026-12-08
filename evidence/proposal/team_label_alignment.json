@@ -1,0 +1,29 @@
+{
+  "status": "Historical row alignment only; not an independent blind test.",
+  "official_label_record": "https://zenodo.org/records/7291380",
+  "official_v2_dt2_md5": "b97d75f39d9545578f5ee85733a514be",
+  "splits": {
+    "validation": {
+      "rows": 290774,
+      "matched_features": 20,
+      "first_utc": "2022-07-19T05:43:58Z",
+      "last_utc": "2022-09-21T05:27:02Z",
+      "max_absolute_feature_difference": 1.1368683772161603e-13,
+      "known_archive_rows": 290774,
+      "archive_normal": 290774,
+      "archive_fault_rows": 0,
+      "archive_unlabelled": 0
+    },
+    "testing": {
+      "rows": 290775,
+      "matched_features": 20,
+      "first_utc": "2022-09-21T05:27:08Z",
+      "last_utc": "2022-10-31T14:10:49Z",
+      "max_absolute_feature_difference": 1.1368683772161603e-13,
+      "known_archive_rows": 290775,
+      "archive_normal": 290775,
+      "archive_fault_rows": 0,
+      "archive_unlabelled": 0
+    }
+  }
+}
