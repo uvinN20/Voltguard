@@ -110,6 +110,12 @@ balanced accuracy in nested whole-day historical evaluation across all four
 conditions. Its separate April–May forward check scored 73.54% on the three
 conditions represented. The live alarms and diagnosis bundle remain unchanged.
 
+## Real-only balanced training
+
+The [measured-data resplit](docs/REAL_BALANCED_DATA.md) separates whole fault
+days before weighting training classes. Validation and test keep natural
+counts, and the released live models are unchanged.
+
 ## Independent subtype test
 
 Open the dashboard's **Blind test** tab to check data coverage and run the frozen scorer.

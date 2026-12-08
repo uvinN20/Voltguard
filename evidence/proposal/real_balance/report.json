@@ -1,0 +1,293 @@
+{
+  "audit": {
+    "source_electrical_rows": 1356961,
+    "minute_bins_before_quality_checks": 131585,
+    "eligible_measured_minutes": 101114,
+    "excluded_minutes": 30471,
+    "outside_context_period": 30086,
+    "first_context_minute": "2021-10-01T14:10:00+04:00",
+    "last_context_minute": "2022-05-31T17:33:00+04:00",
+    "official_label_source": "Zenodo record 7291380 (v2 dt2, checksum verified)",
+    "context_sha256": "b4d9d6181433ae41616c80b8fa28bacfda4088060b94d632e80734f66af50132"
+  },
+  "feature_columns_in_model_order": [
+    "Ia",
+    "Ig",
+    "Pg",
+    "Va",
+    "Vg",
+    "Fg",
+    "dc_w",
+    "eff_proxy",
+    "dc_ac_w",
+    "ac_apparent_ratio",
+    "d_Ia",
+    "d_Ig",
+    "d_Pg",
+    "d_Va",
+    "d_Vg",
+    "d_Fg",
+    "avg3_Pg",
+    "std3_Pg",
+    "avg3_Ia",
+    "std3_Ia",
+    "avg3_Va",
+    "std3_Va",
+    "GTI",
+    "DTI",
+    "TA",
+    "TPV",
+    "direct_tilt",
+    "diffuse_fraction",
+    "temp_delta",
+    "watts_per_gti",
+    "peer_pg"
+  ],
+  "splits": {
+    "train": {
+      "minutes": 69324,
+      "unique_dates": 110,
+      "counts": {
+        "Normal": 64081,
+        "Uniform shading": 252,
+        "Constant partial": 1077,
+        "Intermittent partial": 3914
+      },
+      "condition_dates": {
+        "Normal": 108,
+        "Uniform shading": 1,
+        "Constant partial": 6,
+        "Intermittent partial": 7
+      }
+    },
+    "validation": {
+      "minutes": 15570,
+      "unique_dates": 25,
+      "counts": {
+        "Normal": 14081,
+        "Uniform shading": 0,
+        "Constant partial": 269,
+        "Intermittent partial": 1220
+      },
+      "condition_dates": {
+        "Normal": 24,
+        "Uniform shading": 0,
+        "Constant partial": 2,
+        "Intermittent partial": 2
+      }
+    },
+    "test": {
+      "minutes": 16220,
+      "unique_dates": 26,
+      "counts": {
+        "Normal": 15097,
+        "Uniform shading": 285,
+        "Constant partial": 242,
+        "Intermittent partial": 596
+      },
+      "condition_dates": {
+        "Normal": 26,
+        "Uniform shading": 1,
+        "Constant partial": 2,
+        "Intermittent partial": 2
+      }
+    }
+  },
+  "balanced_sample_training_minutes_per_condition": 252,
+  "weighted_training_total_by_condition": {
+    "Constant partial": 17331.0,
+    "Intermittent partial": 17331.0,
+    "Normal": 17331.0,
+    "Uniform shading": 17331.0
+  },
+  "labels": [
+    "Normal",
+    "Uniform shading",
+    "Constant partial",
+    "Intermittent partial"
+  ],
+  "synthetic_rows": 0,
+  "benchmark": {
+    "selection": "highest validation balanced accuracy among classes present, before scoring test",
+    "selected": "class_weighted",
+    "validation": {
+      "unweighted": {
+        "minutes": 15570,
+        "accuracy": 0.9551059730250482,
+        "macro_f1_present_classes": 0.7690064306430298,
+        "balanced_accuracy_present_classes": 0.6803299817681173,
+        "recall": {
+          "Normal": 0.9997869469497905,
+          "Uniform shading": null,
+          "Constant partial": 0.5018587360594795,
+          "Intermittent partial": 0.5393442622950819
+        },
+        "class_counts": {
+          "Normal": 14081,
+          "Uniform shading": 0,
+          "Constant partial": 269,
+          "Intermittent partial": 1220
+        },
+        "confusion_counts": [
+          [
+            14078,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            0,
+            135,
+            116
+          ],
+          [
+            562,
+            0,
+            0,
+            658
+          ]
+        ]
+      },
+      "class_weighted": {
+        "minutes": 15570,
+        "accuracy": 0.9690430314707771,
+        "macro_f1_present_classes": 0.8156275673493446,
+        "balanced_accuracy_present_classes": 0.7706521715718617,
+        "recall": {
+          "Normal": 0.9923300901924579,
+          "Uniform shading": null,
+          "Constant partial": 0.5204460966542751,
+          "Intermittent partial": 0.7991803278688525
+        },
+        "class_counts": {
+          "Normal": 14081,
+          "Uniform shading": 0,
+          "Constant partial": 269,
+          "Intermittent partial": 1220
+        },
+        "confusion_counts": [
+          [
+            13973,
+            0,
+            2,
+            106
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            140,
+            127
+          ],
+          [
+            229,
+            0,
+            16,
+            975
+          ]
+        ]
+      }
+    },
+    "selected_test": {
+      "minutes": 16220,
+      "accuracy": 0.9668310727496917,
+      "macro_f1_present_classes": 0.658228895633718,
+      "balanced_accuracy_present_classes": 0.6507210165248647,
+      "recall": {
+        "Normal": 0.9960919387957873,
+        "Uniform shading": 0.9473684210526315,
+        "Constant partial": 0.05371900826446281,
+        "Intermittent partial": 0.6057046979865772
+      },
+      "class_counts": {
+        "Normal": 15097,
+        "Uniform shading": 285,
+        "Constant partial": 242,
+        "Intermittent partial": 596
+      },
+      "confusion_counts": [
+        [
+          15038,
+          0,
+          4,
+          55
+        ],
+        [
+          1,
+          270,
+          0,
+          14
+        ],
+        [
+          23,
+          0,
+          13,
+          206
+        ],
+        [
+          179,
+          0,
+          56,
+          361
+        ]
+      ]
+    },
+    "baseline_test": {
+      "minutes": 16220,
+      "accuracy": 0.957521578298397,
+      "macro_f1_present_classes": 0.5165357280937691,
+      "balanced_accuracy_present_classes": 0.4771429339340127,
+      "recall": {
+        "Normal": 0.9997350466980195,
+        "Uniform shading": 0.3333333333333333,
+        "Constant partial": 0.0,
+        "Intermittent partial": 0.575503355704698
+      },
+      "class_counts": {
+        "Normal": 15097,
+        "Uniform shading": 285,
+        "Constant partial": 242,
+        "Intermittent partial": 596
+      },
+      "confusion_counts": [
+        [
+          15093,
+          0,
+          0,
+          4
+        ],
+        [
+          3,
+          95,
+          0,
+          187
+        ],
+        [
+          191,
+          0,
+          0,
+          51
+        ],
+        [
+          253,
+          0,
+          0,
+          343
+        ]
+      ]
+    },
+    "scope": "Historical held-out dates from the same previously used rooftop. Not blind or chronological."
+  }
+}
