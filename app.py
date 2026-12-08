@@ -164,6 +164,21 @@ with evidence:
                            file_name="voltguard_binary_benchmark.csv", mime="text/csv")
 
 
+    with st.expander("Shading subtype target study"):
+        base = ROOT / "evidence" / "proposal" / "subtype_target"
+        past = json.loads((base / "nested_retrospective.json").read_text(encoding="utf-8"))
+        forward = json.loads((base / "historical_test.json").read_text(encoding="utf-8"))
+        left, right = st.columns(2)
+        left.metric("Four-condition historical day-held-out score",
+                    f"{past['pooled']['balanced_accuracy_present_classes']:.2%}")
+        right.metric("April–May forward balanced accuracy",
+                     f"{forward['balanced_accuracy_present_classes']:.2%}")
+        st.caption("Balanced accuracy. Target: at least 75%. The forward dates have no labeled uniform shading. "
+                   "Neither result is from a new blind dataset; these are research scores, not the bundled upload model.")
+        st.download_button("Download subtype candidate results", (base / "candidate_validation.csv").read_bytes(),
+                           file_name="voltguard_subtype_validation.csv", mime="text/csv")
+
+
 with research:
     st.subheader("Archived research replays")
     st.caption("Selected held-out examples. The live CSV detector still issues binary shading alerts only.")

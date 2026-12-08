@@ -1,0 +1,60 @@
+{
+  "original_md5": "3648438f944539a68ab872fcaa81d76a",
+  "latest_md5": "79f7ca4af39347cf890b47f2b541e5f5",
+  "original": {
+    "rows": 1809811,
+    "first": "2021-10-01T14:10:02+04:00",
+    "last": "2022-10-06T18:01:17+04:00",
+    "normal": 1725286,
+    "unknown": 6,
+    "fault_rows": 84519,
+    "fault_code_counts": {
+      "1.0": 6318,
+      "2.1": 2148,
+      "2.2": 2460,
+      "2.3": 3287,
+      "3.1": 2717,
+      "3.2": 6292,
+      "4.0": 61297
+    }
+  },
+  "latest": {
+    "rows": 2988814,
+    "first": "2021-10-01T14:10:02+04:00",
+    "last": "2023-04-13T17:42:27+04:00",
+    "normal": 2904289,
+    "unknown": 6,
+    "fault_rows": 84519,
+    "fault_code_counts": {
+      "1.0": 6318,
+      "2.1": 2148,
+      "2.2": 2460,
+      "2.3": 3287,
+      "3.1": 2717,
+      "3.2": 6292,
+      "4.0": 61297
+    }
+  },
+  "overlapping_timestamps": 1809811,
+  "label_changes_at_overlapping_timestamps": 0,
+  "additional_timestamps": {
+    "rows": 1179003,
+    "first": "2022-10-07T06:05:46+04:00",
+    "last": "2023-04-13T17:42:27+04:00",
+    "normal": 1179003,
+    "unknown": 0,
+    "fault_rows": 0,
+    "fault_code_counts": {}
+  },
+  "timestamps_after_original_endpoint": {
+    "rows": 1179003,
+    "first": "2022-10-07T06:05:46+04:00",
+    "last": "2023-04-13T17:42:27+04:00",
+    "normal": 1179003,
+    "unknown": 0,
+    "fault_rows": 0,
+    "fault_code_counts": {}
+  },
+  "fault_dates_with_no_previous_readings": [],
+  "additional_fault_dates": []
+}
