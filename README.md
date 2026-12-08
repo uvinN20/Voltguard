@@ -116,6 +116,9 @@ The [measured-data resplit](docs/REAL_BALANCED_DATA.md) separates whole fault
 days before weighting training classes. Validation and test keep natural
 counts, and the released live models are unchanged.
 
+The [shading persistence audit](docs/SHADING_PERSISTENCE.md) compares four
+candidates on validation only and explains why the best one was not released.
+
 ## Independent subtype test
 
 Open the dashboard's **Blind test** tab to check data coverage and run the frozen scorer.
