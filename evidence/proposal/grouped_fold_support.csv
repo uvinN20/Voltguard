@@ -1,0 +1,9 @@
+fold,y,minutes,days
+0,Constant partial,832,5
+0,Intermittent partial,3095,6
+0,Normal,53476,91
+0,Uniform shading,252,1
+1,Constant partial,760,5
+1,Intermittent partial,2657,5
+1,Normal,44973,75
+1,Uniform shading,285,1

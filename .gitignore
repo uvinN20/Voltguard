@@ -15,3 +15,5 @@ scored*.csv
 .env
 .env.*
 secrets.toml
+
+/work/

@@ -101,3 +101,11 @@ def test_dashboard_csv_upload_handler_and_error_message(monkeypatch):
     view.run()
     assert not view.exception
     assert any("Missing CSV columns" in e.value for e in view.error)
+
+def test_research_replays_are_separate_from_live_detector():
+    from streamlit.testing.v1 import AppTest
+    view=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+    assert not view.exception
+    assert view.selectbox[0].options==["2022-02-14","2022-02-15","2022-03-09","2022-05-19"]
+    v=pd.read_csv(ROOT/"evidence/proposal/multiclass_mean.csv")
+    assert .716 < v.loc[(v.features=="31 combined") & (v.model=="Random Forest"),"macro_f1"].item() < .718

@@ -1,0 +1,11 @@
+{
+  "test_minutes": 37057,
+  "tn": 35670,
+  "fp": 473,
+  "fn": 909,
+  "tp": 5,
+  "fault_recall": 0.005470459518599562,
+  "false_alarm_rate": 0.013086904794842709,
+  "average_precision": 0.04960047094897287,
+  "validation_cut": 0.6017021617121864
+}

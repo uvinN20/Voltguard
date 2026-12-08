@@ -1,0 +1,5 @@
+model,split,healthy_train_minutes,healthy_eval_minutes,mae_w,rmse_w
+weather,March validation,42711,14573,28.66802409591284,42.4434765508382
+weather,April-May test,42711,35991,63.36108963146934,100.40026545030898
+weather_plus_peer,March validation,42711,14573,9.713855352158966,19.214772447582398
+weather_plus_peer,April-May test,42711,35991,15.062228261787098,33.48892700745744

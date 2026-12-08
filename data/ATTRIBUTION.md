@@ -12,3 +12,8 @@ source (see root LICENSE). The full raw data are not redistributed here.
 
 The weather comparison used the team's shared copy of the station file. The
 GPVS laboratory dataset is a separate historical benchmark and is not included.
+
+The two derived research replay CSVs use the same dataset and license:
+`expected_power_replay.csv` contains aggregated measured and estimated power
+for one selected date; `subtype_replay.csv` contains selected aggregated
+conditions and held-out model predictions. Neither is a raw dataset.

@@ -1,0 +1,289 @@
+fold,features,model,actual,predicted,minutes
+0,6 raw,Random Forest,Normal,Normal,48889
+0,6 raw,Random Forest,Normal,Uniform shading,202
+0,6 raw,Random Forest,Normal,Constant partial,214
+0,6 raw,Random Forest,Normal,Intermittent partial,4171
+0,6 raw,Random Forest,Uniform shading,Normal,0
+0,6 raw,Random Forest,Uniform shading,Uniform shading,249
+0,6 raw,Random Forest,Uniform shading,Constant partial,0
+0,6 raw,Random Forest,Uniform shading,Intermittent partial,3
+0,6 raw,Random Forest,Constant partial,Normal,179
+0,6 raw,Random Forest,Constant partial,Uniform shading,0
+0,6 raw,Random Forest,Constant partial,Constant partial,357
+0,6 raw,Random Forest,Constant partial,Intermittent partial,296
+0,6 raw,Random Forest,Intermittent partial,Normal,376
+0,6 raw,Random Forest,Intermittent partial,Uniform shading,9
+0,6 raw,Random Forest,Intermittent partial,Constant partial,512
+0,6 raw,Random Forest,Intermittent partial,Intermittent partial,2198
+0,22 electrical,Always Normal,Normal,Normal,53476
+0,22 electrical,Always Normal,Normal,Uniform shading,0
+0,22 electrical,Always Normal,Normal,Constant partial,0
+0,22 electrical,Always Normal,Normal,Intermittent partial,0
+0,22 electrical,Always Normal,Uniform shading,Normal,252
+0,22 electrical,Always Normal,Uniform shading,Uniform shading,0
+0,22 electrical,Always Normal,Uniform shading,Constant partial,0
+0,22 electrical,Always Normal,Uniform shading,Intermittent partial,0
+0,22 electrical,Always Normal,Constant partial,Normal,832
+0,22 electrical,Always Normal,Constant partial,Uniform shading,0
+0,22 electrical,Always Normal,Constant partial,Constant partial,0
+0,22 electrical,Always Normal,Constant partial,Intermittent partial,0
+0,22 electrical,Always Normal,Intermittent partial,Normal,3095
+0,22 electrical,Always Normal,Intermittent partial,Uniform shading,0
+0,22 electrical,Always Normal,Intermittent partial,Constant partial,0
+0,22 electrical,Always Normal,Intermittent partial,Intermittent partial,0
+0,22 electrical,Logistic Regression,Normal,Normal,44605
+0,22 electrical,Logistic Regression,Normal,Uniform shading,718
+0,22 electrical,Logistic Regression,Normal,Constant partial,1710
+0,22 electrical,Logistic Regression,Normal,Intermittent partial,6443
+0,22 electrical,Logistic Regression,Uniform shading,Normal,0
+0,22 electrical,Logistic Regression,Uniform shading,Uniform shading,249
+0,22 electrical,Logistic Regression,Uniform shading,Constant partial,0
+0,22 electrical,Logistic Regression,Uniform shading,Intermittent partial,3
+0,22 electrical,Logistic Regression,Constant partial,Normal,76
+0,22 electrical,Logistic Regression,Constant partial,Uniform shading,1
+0,22 electrical,Logistic Regression,Constant partial,Constant partial,399
+0,22 electrical,Logistic Regression,Constant partial,Intermittent partial,356
+0,22 electrical,Logistic Regression,Intermittent partial,Normal,333
+0,22 electrical,Logistic Regression,Intermittent partial,Uniform shading,42
+0,22 electrical,Logistic Regression,Intermittent partial,Constant partial,1255
+0,22 electrical,Logistic Regression,Intermittent partial,Intermittent partial,1465
+0,22 electrical,Decision Tree,Normal,Normal,45053
+0,22 electrical,Decision Tree,Normal,Uniform shading,265
+0,22 electrical,Decision Tree,Normal,Constant partial,979
+0,22 electrical,Decision Tree,Normal,Intermittent partial,7179
+0,22 electrical,Decision Tree,Uniform shading,Normal,0
+0,22 electrical,Decision Tree,Uniform shading,Uniform shading,249
+0,22 electrical,Decision Tree,Uniform shading,Constant partial,0
+0,22 electrical,Decision Tree,Uniform shading,Intermittent partial,3
+0,22 electrical,Decision Tree,Constant partial,Normal,96
+0,22 electrical,Decision Tree,Constant partial,Uniform shading,1
+0,22 electrical,Decision Tree,Constant partial,Constant partial,435
+0,22 electrical,Decision Tree,Constant partial,Intermittent partial,300
+0,22 electrical,Decision Tree,Intermittent partial,Normal,335
+0,22 electrical,Decision Tree,Intermittent partial,Uniform shading,22
+0,22 electrical,Decision Tree,Intermittent partial,Constant partial,852
+0,22 electrical,Decision Tree,Intermittent partial,Intermittent partial,1886
+0,22 electrical,Random Forest,Normal,Normal,50094
+0,22 electrical,Random Forest,Normal,Uniform shading,128
+0,22 electrical,Random Forest,Normal,Constant partial,139
+0,22 electrical,Random Forest,Normal,Intermittent partial,3115
+0,22 electrical,Random Forest,Uniform shading,Normal,0
+0,22 electrical,Random Forest,Uniform shading,Uniform shading,249
+0,22 electrical,Random Forest,Uniform shading,Constant partial,0
+0,22 electrical,Random Forest,Uniform shading,Intermittent partial,3
+0,22 electrical,Random Forest,Constant partial,Normal,195
+0,22 electrical,Random Forest,Constant partial,Uniform shading,0
+0,22 electrical,Random Forest,Constant partial,Constant partial,325
+0,22 electrical,Random Forest,Constant partial,Intermittent partial,312
+0,22 electrical,Random Forest,Intermittent partial,Normal,343
+0,22 electrical,Random Forest,Intermittent partial,Uniform shading,7
+0,22 electrical,Random Forest,Intermittent partial,Constant partial,367
+0,22 electrical,Random Forest,Intermittent partial,Intermittent partial,2378
+0,22 electrical,RBF SVM,Normal,Normal,49016
+0,22 electrical,RBF SVM,Normal,Uniform shading,167
+0,22 electrical,RBF SVM,Normal,Constant partial,388
+0,22 electrical,RBF SVM,Normal,Intermittent partial,3905
+0,22 electrical,RBF SVM,Uniform shading,Normal,0
+0,22 electrical,RBF SVM,Uniform shading,Uniform shading,249
+0,22 electrical,RBF SVM,Uniform shading,Constant partial,0
+0,22 electrical,RBF SVM,Uniform shading,Intermittent partial,3
+0,22 electrical,RBF SVM,Constant partial,Normal,136
+0,22 electrical,RBF SVM,Constant partial,Uniform shading,0
+0,22 electrical,RBF SVM,Constant partial,Constant partial,380
+0,22 electrical,RBF SVM,Constant partial,Intermittent partial,316
+0,22 electrical,RBF SVM,Intermittent partial,Normal,368
+0,22 electrical,RBF SVM,Intermittent partial,Uniform shading,11
+0,22 electrical,RBF SVM,Intermittent partial,Constant partial,962
+0,22 electrical,RBF SVM,Intermittent partial,Intermittent partial,1754
+0,22 electrical,KNN,Normal,Normal,50951
+0,22 electrical,KNN,Normal,Uniform shading,56
+0,22 electrical,KNN,Normal,Constant partial,152
+0,22 electrical,KNN,Normal,Intermittent partial,2317
+0,22 electrical,KNN,Uniform shading,Normal,0
+0,22 electrical,KNN,Uniform shading,Uniform shading,248
+0,22 electrical,KNN,Uniform shading,Constant partial,0
+0,22 electrical,KNN,Uniform shading,Intermittent partial,4
+0,22 electrical,KNN,Constant partial,Normal,279
+0,22 electrical,KNN,Constant partial,Uniform shading,0
+0,22 electrical,KNN,Constant partial,Constant partial,236
+0,22 electrical,KNN,Constant partial,Intermittent partial,317
+0,22 electrical,KNN,Intermittent partial,Normal,581
+0,22 electrical,KNN,Intermittent partial,Uniform shading,3
+0,22 electrical,KNN,Intermittent partial,Constant partial,283
+0,22 electrical,KNN,Intermittent partial,Intermittent partial,2228
+0,22 electrical,XGBoost,Normal,Normal,48269
+0,22 electrical,XGBoost,Normal,Uniform shading,46
+0,22 electrical,XGBoost,Normal,Constant partial,315
+0,22 electrical,XGBoost,Normal,Intermittent partial,4846
+0,22 electrical,XGBoost,Uniform shading,Normal,0
+0,22 electrical,XGBoost,Uniform shading,Uniform shading,249
+0,22 electrical,XGBoost,Uniform shading,Constant partial,0
+0,22 electrical,XGBoost,Uniform shading,Intermittent partial,3
+0,22 electrical,XGBoost,Constant partial,Normal,109
+0,22 electrical,XGBoost,Constant partial,Uniform shading,0
+0,22 electrical,XGBoost,Constant partial,Constant partial,382
+0,22 electrical,XGBoost,Constant partial,Intermittent partial,341
+0,22 electrical,XGBoost,Intermittent partial,Normal,257
+0,22 electrical,XGBoost,Intermittent partial,Uniform shading,4
+0,22 electrical,XGBoost,Intermittent partial,Constant partial,459
+0,22 electrical,XGBoost,Intermittent partial,Intermittent partial,2375
+0,31 combined,Random Forest,Normal,Normal,52073
+0,31 combined,Random Forest,Normal,Uniform shading,11
+0,31 combined,Random Forest,Normal,Constant partial,54
+0,31 combined,Random Forest,Normal,Intermittent partial,1338
+0,31 combined,Random Forest,Uniform shading,Normal,0
+0,31 combined,Random Forest,Uniform shading,Uniform shading,250
+0,31 combined,Random Forest,Uniform shading,Constant partial,0
+0,31 combined,Random Forest,Uniform shading,Intermittent partial,2
+0,31 combined,Random Forest,Constant partial,Normal,15
+0,31 combined,Random Forest,Constant partial,Uniform shading,0
+0,31 combined,Random Forest,Constant partial,Constant partial,290
+0,31 combined,Random Forest,Constant partial,Intermittent partial,527
+0,31 combined,Random Forest,Intermittent partial,Normal,403
+0,31 combined,Random Forest,Intermittent partial,Uniform shading,1
+0,31 combined,Random Forest,Intermittent partial,Constant partial,60
+0,31 combined,Random Forest,Intermittent partial,Intermittent partial,2631
+1,6 raw,Random Forest,Normal,Normal,42054
+1,6 raw,Random Forest,Normal,Uniform shading,3
+1,6 raw,Random Forest,Normal,Constant partial,1164
+1,6 raw,Random Forest,Normal,Intermittent partial,1752
+1,6 raw,Random Forest,Uniform shading,Normal,117
+1,6 raw,Random Forest,Uniform shading,Uniform shading,109
+1,6 raw,Random Forest,Uniform shading,Constant partial,1
+1,6 raw,Random Forest,Uniform shading,Intermittent partial,58
+1,6 raw,Random Forest,Constant partial,Normal,42
+1,6 raw,Random Forest,Constant partial,Uniform shading,0
+1,6 raw,Random Forest,Constant partial,Constant partial,343
+1,6 raw,Random Forest,Constant partial,Intermittent partial,375
+1,6 raw,Random Forest,Intermittent partial,Normal,630
+1,6 raw,Random Forest,Intermittent partial,Uniform shading,2
+1,6 raw,Random Forest,Intermittent partial,Constant partial,364
+1,6 raw,Random Forest,Intermittent partial,Intermittent partial,1661
+1,22 electrical,Always Normal,Normal,Normal,44973
+1,22 electrical,Always Normal,Normal,Uniform shading,0
+1,22 electrical,Always Normal,Normal,Constant partial,0
+1,22 electrical,Always Normal,Normal,Intermittent partial,0
+1,22 electrical,Always Normal,Uniform shading,Normal,285
+1,22 electrical,Always Normal,Uniform shading,Uniform shading,0
+1,22 electrical,Always Normal,Uniform shading,Constant partial,0
+1,22 electrical,Always Normal,Uniform shading,Intermittent partial,0
+1,22 electrical,Always Normal,Constant partial,Normal,760
+1,22 electrical,Always Normal,Constant partial,Uniform shading,0
+1,22 electrical,Always Normal,Constant partial,Constant partial,0
+1,22 electrical,Always Normal,Constant partial,Intermittent partial,0
+1,22 electrical,Always Normal,Intermittent partial,Normal,2657
+1,22 electrical,Always Normal,Intermittent partial,Uniform shading,0
+1,22 electrical,Always Normal,Intermittent partial,Constant partial,0
+1,22 electrical,Always Normal,Intermittent partial,Intermittent partial,0
+1,22 electrical,Logistic Regression,Normal,Normal,40257
+1,22 electrical,Logistic Regression,Normal,Uniform shading,25
+1,22 electrical,Logistic Regression,Normal,Constant partial,2549
+1,22 electrical,Logistic Regression,Normal,Intermittent partial,2142
+1,22 electrical,Logistic Regression,Uniform shading,Normal,2
+1,22 electrical,Logistic Regression,Uniform shading,Uniform shading,130
+1,22 electrical,Logistic Regression,Uniform shading,Constant partial,5
+1,22 electrical,Logistic Regression,Uniform shading,Intermittent partial,148
+1,22 electrical,Logistic Regression,Constant partial,Normal,43
+1,22 electrical,Logistic Regression,Constant partial,Uniform shading,2
+1,22 electrical,Logistic Regression,Constant partial,Constant partial,395
+1,22 electrical,Logistic Regression,Constant partial,Intermittent partial,320
+1,22 electrical,Logistic Regression,Intermittent partial,Normal,617
+1,22 electrical,Logistic Regression,Intermittent partial,Uniform shading,3
+1,22 electrical,Logistic Regression,Intermittent partial,Constant partial,672
+1,22 electrical,Logistic Regression,Intermittent partial,Intermittent partial,1365
+1,22 electrical,Decision Tree,Normal,Normal,39759
+1,22 electrical,Decision Tree,Normal,Uniform shading,1
+1,22 electrical,Decision Tree,Normal,Constant partial,2373
+1,22 electrical,Decision Tree,Normal,Intermittent partial,2840
+1,22 electrical,Decision Tree,Uniform shading,Normal,164
+1,22 electrical,Decision Tree,Uniform shading,Uniform shading,108
+1,22 electrical,Decision Tree,Uniform shading,Constant partial,3
+1,22 electrical,Decision Tree,Uniform shading,Intermittent partial,10
+1,22 electrical,Decision Tree,Constant partial,Normal,41
+1,22 electrical,Decision Tree,Constant partial,Uniform shading,0
+1,22 electrical,Decision Tree,Constant partial,Constant partial,354
+1,22 electrical,Decision Tree,Constant partial,Intermittent partial,365
+1,22 electrical,Decision Tree,Intermittent partial,Normal,558
+1,22 electrical,Decision Tree,Intermittent partial,Uniform shading,0
+1,22 electrical,Decision Tree,Intermittent partial,Constant partial,497
+1,22 electrical,Decision Tree,Intermittent partial,Intermittent partial,1602
+1,22 electrical,Random Forest,Normal,Normal,42404
+1,22 electrical,Random Forest,Normal,Uniform shading,0
+1,22 electrical,Random Forest,Normal,Constant partial,1170
+1,22 electrical,Random Forest,Normal,Intermittent partial,1399
+1,22 electrical,Random Forest,Uniform shading,Normal,32
+1,22 electrical,Random Forest,Uniform shading,Uniform shading,112
+1,22 electrical,Random Forest,Uniform shading,Constant partial,1
+1,22 electrical,Random Forest,Uniform shading,Intermittent partial,140
+1,22 electrical,Random Forest,Constant partial,Normal,44
+1,22 electrical,Random Forest,Constant partial,Uniform shading,0
+1,22 electrical,Random Forest,Constant partial,Constant partial,309
+1,22 electrical,Random Forest,Constant partial,Intermittent partial,407
+1,22 electrical,Random Forest,Intermittent partial,Normal,602
+1,22 electrical,Random Forest,Intermittent partial,Uniform shading,1
+1,22 electrical,Random Forest,Intermittent partial,Constant partial,332
+1,22 electrical,Random Forest,Intermittent partial,Intermittent partial,1722
+1,22 electrical,RBF SVM,Normal,Normal,40330
+1,22 electrical,RBF SVM,Normal,Uniform shading,1
+1,22 electrical,RBF SVM,Normal,Constant partial,2711
+1,22 electrical,RBF SVM,Normal,Intermittent partial,1931
+1,22 electrical,RBF SVM,Uniform shading,Normal,212
+1,22 electrical,RBF SVM,Uniform shading,Uniform shading,65
+1,22 electrical,RBF SVM,Uniform shading,Constant partial,0
+1,22 electrical,RBF SVM,Uniform shading,Intermittent partial,8
+1,22 electrical,RBF SVM,Constant partial,Normal,45
+1,22 electrical,RBF SVM,Constant partial,Uniform shading,1
+1,22 electrical,RBF SVM,Constant partial,Constant partial,451
+1,22 electrical,RBF SVM,Constant partial,Intermittent partial,263
+1,22 electrical,RBF SVM,Intermittent partial,Normal,639
+1,22 electrical,RBF SVM,Intermittent partial,Uniform shading,2
+1,22 electrical,RBF SVM,Intermittent partial,Constant partial,621
+1,22 electrical,RBF SVM,Intermittent partial,Intermittent partial,1395
+1,22 electrical,KNN,Normal,Normal,42988
+1,22 electrical,KNN,Normal,Uniform shading,0
+1,22 electrical,KNN,Normal,Constant partial,324
+1,22 electrical,KNN,Normal,Intermittent partial,1661
+1,22 electrical,KNN,Uniform shading,Normal,190
+1,22 electrical,KNN,Uniform shading,Uniform shading,70
+1,22 electrical,KNN,Uniform shading,Constant partial,0
+1,22 electrical,KNN,Uniform shading,Intermittent partial,25
+1,22 electrical,KNN,Constant partial,Normal,50
+1,22 electrical,KNN,Constant partial,Uniform shading,0
+1,22 electrical,KNN,Constant partial,Constant partial,207
+1,22 electrical,KNN,Constant partial,Intermittent partial,503
+1,22 electrical,KNN,Intermittent partial,Normal,891
+1,22 electrical,KNN,Intermittent partial,Uniform shading,0
+1,22 electrical,KNN,Intermittent partial,Constant partial,149
+1,22 electrical,KNN,Intermittent partial,Intermittent partial,1617
+1,22 electrical,XGBoost,Normal,Normal,41849
+1,22 electrical,XGBoost,Normal,Uniform shading,1
+1,22 electrical,XGBoost,Normal,Constant partial,1476
+1,22 electrical,XGBoost,Normal,Intermittent partial,1647
+1,22 electrical,XGBoost,Uniform shading,Normal,10
+1,22 electrical,XGBoost,Uniform shading,Uniform shading,108
+1,22 electrical,XGBoost,Uniform shading,Constant partial,1
+1,22 electrical,XGBoost,Uniform shading,Intermittent partial,166
+1,22 electrical,XGBoost,Constant partial,Normal,41
+1,22 electrical,XGBoost,Constant partial,Uniform shading,0
+1,22 electrical,XGBoost,Constant partial,Constant partial,364
+1,22 electrical,XGBoost,Constant partial,Intermittent partial,355
+1,22 electrical,XGBoost,Intermittent partial,Normal,613
+1,22 electrical,XGBoost,Intermittent partial,Uniform shading,0
+1,22 electrical,XGBoost,Intermittent partial,Constant partial,363
+1,22 electrical,XGBoost,Intermittent partial,Intermittent partial,1681
+1,31 combined,Random Forest,Normal,Normal,44267
+1,31 combined,Random Forest,Normal,Uniform shading,0
+1,31 combined,Random Forest,Normal,Constant partial,70
+1,31 combined,Random Forest,Normal,Intermittent partial,636
+1,31 combined,Random Forest,Uniform shading,Normal,1
+1,31 combined,Random Forest,Uniform shading,Uniform shading,114
+1,31 combined,Random Forest,Uniform shading,Constant partial,0
+1,31 combined,Random Forest,Uniform shading,Intermittent partial,170
+1,31 combined,Random Forest,Constant partial,Normal,43
+1,31 combined,Random Forest,Constant partial,Uniform shading,0
+1,31 combined,Random Forest,Constant partial,Constant partial,301
+1,31 combined,Random Forest,Constant partial,Intermittent partial,416
+1,31 combined,Random Forest,Intermittent partial,Normal,478
+1,31 combined,Random Forest,Intermittent partial,Uniform shading,0
+1,31 combined,Random Forest,Intermittent partial,Constant partial,327
+1,31 combined,Random Forest,Intermittent partial,Intermittent partial,1852
