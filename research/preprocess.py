@@ -58,7 +58,8 @@ def make_features(raw):
     d['eff_proxy']=ratio(d.Pg,d.dc_w,50)
     d['dc_ac_w']=d.dc_w-d.Pg
     d['ac_apparent_ratio']=ratio(d.Pg,d.Vg*d.Ig,50)
-    seg=d.bin_start.diff().ne(pd.Timedelta(minutes=1)).cumsum()
+    # Day is the evaluation group: no feature can span two held-out groups.
+    seg=(d.day.ne(d.day.shift()) | d.bin_start.diff().ne(pd.Timedelta(minutes=1))).cumsum()
     for c in S:
         d['d_'+c]=d.groupby(seg)[c].diff()
     for c in ['Pg','Ia','Va']:

@@ -26,3 +26,6 @@
 and the March alarm rule comparison. The ablation notebooks use the weather
 measurements from public Zenodo record 7157425 or a compatible verified team copy only when rerun. The saved weather outputs used the team copy. Their saved outputs
 and corresponding evidence tables are included.
+
+See the [data leakage audit](DATA_LEAKAGE_AUDIT.md) for the independent
+reproduction, split guardrails, and limits of these historical test dates.

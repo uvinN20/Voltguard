@@ -19,11 +19,12 @@ weather/reference copies were not rerun for these saved numbers.
 python -m pip install -r requirements.txt -r requirements-research.txt
 python research/preprocess.py --dt1 /path/to/dt1.csv --dt2 /path/to/dt2.csv --dt3 /path/to/dt3.csv
 python research/experiments.py
+python research/forward_eval.py
 ```
 
 Processed tables and regenerated scores stay in ignored `work/`. Do not upload
 raw data to GitHub. Each bin contains measurements strictly before its local
-minute end. Electrical bins below six readings and mixed or unknown labels are
+minute end. Rolling features reset at gaps and at local midnight. Electrical bins below six readings and mixed or unknown labels are
 excluded from scoring. Weather features require at least 30 valid measurements
 per feature; peer power requires six. Training-only imputation handles missing
 covariates in classifier comparisons. The expected-power regression compares
@@ -48,3 +49,14 @@ comparison. The selected public binary model was not retrained on retrospective
 folds. Source tables include class recall, confusion matrices, permutation
 importance on a sampled electrical holdout, and representative errors. The
 research examples are selected held-out excerpts, not new verification events.
+
+## Selection and forward evaluation
+
+The retrospective two-fold results compare candidates on the same whole-date
+folds used to rank them. Do not present the winning retrospective result as
+an independent test score or a future-date forecast. The added forward check
+uses six electrical candidates and selects the model by March validation
+macro-F1 before scoring April–May. It covers Normal, Constant partial and
+Intermittent partial only; there are no labeled Uniform shading days after
+February. See the [data leakage audit](../docs/DATA_LEAKAGE_AUDIT.md) and the
+[forward evaluation results](../evidence/proposal/forward_evaluation.json).

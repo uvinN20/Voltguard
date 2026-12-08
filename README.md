@@ -86,3 +86,11 @@ healthy-power results; uploaded CSVs still use the frozen binary alarm. See
 [the research appendix](research/README.md) for the six supervised models,
 day-held-out evaluation, feature ablation, supplementary Isolation Forest,
 peer-assisted regression and energy-deficit estimate.
+
+## Data leakage audit
+
+The released binary detector was independently reproduced from the same
+raw file, without fitting on April–May. The historical test is not a fresh
+blind set. The exploratory four-condition ranking is separate from the
+validation-selected, chronological three-condition check. See the
+[data leakage audit](docs/DATA_LEAKAGE_AUDIT.md) for scores and limitations.
