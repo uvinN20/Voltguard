@@ -1,0 +1,10 @@
+{
+  "dataset_id": "",
+  "source": "",
+  "label_source": "",
+  "timezone": "",
+  "site_kind": "",
+  "real_measured_telemetry": false,
+  "not_used_in_development": false,
+  "labels_locked_before_scoring": false
+}

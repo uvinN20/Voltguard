@@ -110,6 +110,13 @@ balanced accuracy in nested whole-day historical evaluation across all four
 conditions. Its separate April–May forward check scored 73.54% on the three
 conditions represented. The live alarms and diagnosis bundle remain unchanged.
 
+## Independent subtype test
+
+The candidate and scoring protocol are frozen: see
+[the independent test guide and blank field-data templates](docs/INDEPENDENT_TEST.md).
+A compatible unused field dataset with independently verified labels is
+still needed. No independent score has been claimed.
+
 ## Data leakage audit
 
 The released binary detector was independently reproduced from the same
