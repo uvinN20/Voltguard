@@ -90,8 +90,10 @@ The MIT code license is in LICENSE. See [sample data attribution](data/ATTRIBUTI
 ## EC5203 research evidence
 
 The dashboard's **Research replays** tab shows archived four-condition and
-healthy-power results; uploaded CSVs still use the frozen binary alarm. See
-[the research appendix](research/README.md) for the six supervised models,
+healthy-power results. For your own CSV, use **Analyze telemetry** for the
+frozen binary alarm or **Shading type & power** for live subtype predictions
+and, with matching weather, expected power. See the
+[research appendix](research/README.md) for the six supervised models,
 day-held-out evaluation, feature ablation, supplementary Isolation Forest,
 peer-assisted regression and energy-deficit estimate.
 
